@@ -3,17 +3,22 @@ import axios from "axios";
 const App = () => {
   const [userData, setUserData] = useState([]);
   const [pageNumber, setPageNumber] = useState(1);
-  let printUserData = "Loading...";
-  useEffect(() => {
-    const dataFetch = async () => {
+  let printUserData = <h3 className="text-xs text-gray-300 font-semibold absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">Loading...</h3>;
+
+  //data fetching by API
+  const getData = async () => {
       const response = await axios.get(
         `https://picsum.photos/v2/list?page=${pageNumber}&limit=10`,
       );
       setUserData(response.data);
     };
-    dataFetch();
+
+    //side stack handling
+  useEffect(function(){
+    getData();
   }, [pageNumber]);
 
+  //photos show logic
   if (userData.length > 0) {
     printUserData = userData.map((elem) => {
       return (
@@ -32,6 +37,8 @@ const App = () => {
       );
     });
   }
+
+
   return (
     <div className="bg-black h-screen w-full py-12 px-10 overflow-auto">
       <div className="text-gray-500 mt-4 flex flex-wrap gap-5 items-center justify-center">
